@@ -3,13 +3,13 @@ import "@fontsource/jetbrains-mono/400.css"
 import type { OpeningTree } from "./types"
 
 
-const form = document.querySelector<HTMLFormElement>("#move-form");
-const input = document.querySelector<HTMLInputElement>("#move-input");
+const form = document.querySelector<HTMLFormElement>("#move-form")!;
+const input = document.querySelector<HTMLInputElement>("#move-input")!;
 
-const gameState = document.querySelector<HTMLParagraphElement>("#game-state");
+const gameState = document.querySelector<HTMLParagraphElement>("#game-state")!;
 gameState.textContent = "Pending...";
 
-const infoP = document.querySelector<HTMLParagraphElement>("#live-info");
+const infoP = document.querySelector<HTMLParagraphElement>("#live-info")!;
 
 let currentNode: OpeningTree = await fetch_data();
 
@@ -21,17 +21,17 @@ async function fetch_data(): Promise<OpeningTree> {
 
 
 /// This is for a short, one answer quiz maybe...
-function generate_line(node: OpeningTree, path: string[] = []): string[] {
-  const keys = Object.keys(node);
-
-  if (keys.length == 0) {
-    return path;
-  }
-
-  let move = keys[Math.floor(Math.random() * keys.length)];
-
-  return generate_line(node[move], [...path, move]);
-}
+// function generate_line(node: OpeningTree, path: string[] = []): string[] {
+//   const keys = Object.keys(node);
+//
+//   if (keys.length == 0) {
+//     return path;
+//   }
+//
+//   let move = keys[Math.floor(Math.random() * keys.length)];
+//
+//   return generate_line(node[move], [...path, move]);
+// }
 
 
 function get_random_move(node: OpeningTree): string | undefined {
