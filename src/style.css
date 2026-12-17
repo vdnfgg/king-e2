@@ -1,81 +1,119 @@
 body {
-    font-family: 'JetBrains Mono', monospace;
+	font-family: "JetBrains Mono", monospace;
 }
 
 #app {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
 
-    flex-direction: column;
-    gap: 16px;
+	flex-direction: column;
+	gap: 16px;
 }
 
-#live-info, #game-state {
-    text-align: center;
+#live-info,
+#game-state {
+	text-align: center;
 }
 
 /* From Uiverse.io by mrhyddenn */
 .form__group {
-  position: relative;
-  padding: 20px 0 0;
-  width: 100%;
-  max-width: 180px;
+	position: relative;
+	padding: 20px 0 0;
+	width: 100%;
+	max-width: 180px;
 }
 
 .form__field {
-  font-family: inherit;
-  width: 100%;
-  border: none;
-  border-bottom: 2px solid #9b9b9b;
-  outline: 0;
-  font-size: 17px;
-  color: #fff;
-  padding: 7px 0;
-  background: transparent;
-  transition: border-color 0.2s;
+	font-family: inherit;
+	width: 100%;
+	border: none;
+	border-bottom: 2px solid #9b9b9b;
+	outline: 0;
+	font-size: 17px;
+	color: #fff;
+	padding: 7px 0;
+	background: transparent;
+	transition: border-color 0.2s;
 }
 
 .form__field::placeholder {
-  color: transparent;
+	color: transparent;
 }
 
 .form__field:placeholder-shown ~ .form__label {
-  font-size: 17px;
-  cursor: text;
-  top: 20px;
+	font-size: 17px;
+	cursor: text;
+	top: 20px;
 }
 
 .form__label {
-  position: absolute;
-  top: 0;
-  display: block;
-  transition: 0.2s;
-  font-size: 17px;
-  color: #9b9b9b;
-  pointer-events: none;
+	position: absolute;
+	top: 0;
+	display: block;
+	transition: 0.2s;
+	font-size: 17px;
+	color: #9b9b9b;
+	pointer-events: none;
 }
 
 .form__field:focus {
-  padding-bottom: 6px;
-  font-weight: 700;
-  border-width: 3px;
-  border-image: linear-gradient(to right, #116399, #38caef);
-  border-image-slice: 1;
+	padding-bottom: 6px;
+	font-weight: 700;
+	border-width: 3px;
+	border-image: linear-gradient(to right, #116399, #38caef);
+	border-image-slice: 1;
 }
 
 .form__field:focus ~ .form__label {
-  position: absolute;
-  top: 0;
-  display: block;
-  transition: 0.2s;
-  font-size: 17px;
-  color: #38caef;
-  font-weight: 700;
+	position: absolute;
+	top: 0;
+	display: block;
+	transition: 0.2s;
+	font-size: 17px;
+	color: #38caef;
+	font-weight: 700;
 }
 
 /* reset input */
-.form__field:required, .form__field:invalid {
-  box-shadow: none;
+.form__field:required,
+.form__field:invalid {
+	box-shadow: none;
+}
+
+.form__btn {
+	font-family: inherit;
+	font-size: 17px;
+	font-weight: 700;
+	width: 100%;
+	margin-top: 16px;
+	padding: 8px 0;
+	color: #9b9b9b;
+	background: transparent;
+	border: 2px solid #9b9b9b;
+	cursor: pointer;
+	transition:
+		color 0.2s,
+		background-color 0.2s,
+		border-color 0.2s,
+		transform 0.1s;
+}
+
+.form__btn:hover,
+.form__btn:focus-visible {
+	color: #38caef;
+	border-image: linear-gradient(to right, #116399, #38caef);
+	border-image-slice: 1;
+	background-color: rgba(56, 202, 239, 0.08);
+	outline: none;
+}
+
+.form__btn:active {
+	transform: translateY(1px);
+	background-color: rgba(56, 202, 239, 0.16);
+}
+
+.form__field:focus ~ .form__btn:not(:hover):not(:focus-visible) {
+	color: #fff;
 }
