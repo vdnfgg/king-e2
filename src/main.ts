@@ -2,6 +2,8 @@ import './style.css'
 import "@fontsource/jetbrains-mono/400.css"
 import type { OpeningTree } from "./types"
 
+import openings from './openings.json';
+
 
 const form = document.querySelector<HTMLFormElement>("#move-form")!;
 const input = document.querySelector<HTMLInputElement>("#move-input")!;
@@ -11,13 +13,14 @@ gameState.textContent = "Pending...";
 
 const infoP = document.querySelector<HTMLParagraphElement>("#live-info")!;
 
-let currentNode: OpeningTree = await fetch_data();
+// let currentNode: OpeningTree = await fetch_data();
+let currentNode: OpeningTree = openings;
 
 
-async function fetch_data(): Promise<OpeningTree> {
-  const response = await fetch("/openings.json");
-  return await response.json();
-}
+// async function fetch_data(): Promise<OpeningTree> {
+//   const response = await fetch("/openings.json");
+//   return await response.json();
+// }
 
 
 /// This is for a short, one answer quiz maybe...
