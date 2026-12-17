@@ -1,0 +1,32 @@
+Base Line Deutz Gambit
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O Nf6
+
+Knight Takes
+5. Nxe5 Nxe5 6. d4 Nxc4 7. dxc5 Nxe4 8. Qd4 Qe7
+5. Nxe5 Nxe5 6. d4 Nxc4 7. Nxc4 Nxe4 8. Re1 d5
+5. Nxe5 Nxe5 6. d4 Nxc4 7. dxc5 O-O 8. Qd4 Re8
+5. Nxe5 Nxe5 6. d4 Nxc4 7. Bxc4 d5 8. exd5 O-O
+
+Pawn Takes
+5. d4 exd4 6. e5 d5 7. exf6 dxc4 8. Re1+ Be6
+5. d4 exd4 6. c3 dxc3 7. Nxc3 d6 8. Bg5 h6
+5. d4 exd4 6. e5 Ne4 7. c3 d5 8. Bb5 O-O
+5. d4 exd4 6. Nxd4 Nxd4 7. e5 Ne8 8. c3 Ne6
+
+Base Line sth sth
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5
+
+Some knight attack
+5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6
+5. exd5 Nxd5 6. Nxf7 Kxf7 7. Qf3+ Ke6 8. Nc3
+5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Qf3
+
+Some development
+5. d3 d6 6. c3 O-O 7. Re1 a6 8. Bb3 Ba7
+5. c3 Nxe4 6. d4 d5 7. Bb5 exd4 8. cxd4 Bb4+
+5. d3 d6 6. c3 O-O 7. h3 h6 8. Re1 Re8
+
+Some something something
+5. d4 exd4 6. e5 Ne4 7. Bd5 Nc5 8. c3 dxc3
+5. c3 Nxe4 6. d4 exd4 7. cxd4 Bb4+ 8. Nc3
+5. d4 Bxd4 6. Nxd4 Nxd4 7. Qxd4 exd4 8. e5

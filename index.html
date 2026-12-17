@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>king-e2</title>
+  </head>
+  <body>
+    <div id="app">
+        <form id="move-form">
+            <div class="form__group field">
+                <input
+                    id="move-input"
+                    class="form__field"
+                    type="text"
+                    placeholder="Enter your move"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    autocorrect="off"
+                />
+                <label for="name" class="form__label">Your move</label>
+                <button type="submit">Play</button>
+            </div>
+        </form>
+
+        <p id="live-info"></p>
+        <p id="game-state"></p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
