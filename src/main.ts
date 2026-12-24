@@ -4,85 +4,122 @@ import type { OpeningTree } from "./types";
 
 const form = document.querySelector<HTMLFormElement>("#move-form")!;
 const input = document.querySelector<HTMLInputElement>("#move-input")!;
-
 const gameState = document.querySelector<HTMLParagraphElement>("#game-state")!;
+const moveDisplay = document.querySelector<HTMLOListElement>("#move-display")!;
 
-const infoP = document.querySelector<HTMLParagraphElement>("#live-info")!;
-
-// @ts-expect-error kept for reference
-async function _fetch_data(): Promise<OpeningTree> {
-	const response = await fetch("/openings.json");
-	return await response.json();
-}
-
-const res = await fetch(`${import.meta.env.BASE_URL}openings.json`);
-if (!res.ok) {
-	throw new Error(`HTTP ${res.status} dla ${res.url}`);
-}
-let currentNode = await res.json();
-
-// let currentNode: OpeningTree = await fetch_data();
 
 // @ts-expect-error kept for reference
 // This is for a short, one answer quiz maybe...
 function _generate_line(node: OpeningTree, path: string[] = []): string[] {
-	const keys = Object.keys(node);
+  const keys = Object.keys(node);
 
-	if (keys.length === 0) {
-		return path;
-	}
+  if (keys.length === 0) {
+    return path;
+  }
 
-	const move = keys[Math.floor(Math.random() * keys.length)];
+  const move = keys[Math.floor(Math.random() * keys.length)];
 
-	return _generate_line(node[move], [...path, move]);
+  return _generate_line(node[move], [...path, move]);
 }
 
-function get_random_move(node: OpeningTree): string | undefined {
-	const keys = Object.keys(node);
-	if (keys.length === 0) {
-		return undefined;
-	}
+// Returns a random move as a string or undefined if no moves are possible
+function getRandomMove(node: OpeningTree): string | undefined {
+  const keys = Object.keys(node);
+  if (keys.length === 0) return undefined;
 
-	return keys[Math.floor(Math.random() * keys.length)];
+  return keys[Math.floor(Math.random() * keys.length)];
 }
 
+// Add move to the displayed list of moves
+function appendMove(playerMove: string, aiMove?: string): void {
+  const li = document.createElement("li");
+  li.textContent = aiMove ? `${playerMove} ${aiMove}` : playerMove;
+  moveDisplay.appendChild(li);
+}
+
+// Clean
+// Progress the tree / move deeper on a branch
 function progress(node: OpeningTree, move: string): OpeningTree | undefined {
-	if (Object.hasOwn(node, move)) {
-		return node[move];
-	}
-	return undefined;
+  return Object.hasOwn(node, move) ? node[move] : undefined;
 }
+
+
+// Actual game below
+
+
+let currentNode: OpeningTree = {};
+let gameFinished = false;
+
+
+function finishGame(message: string): void {
+  gameState.textContent = message;
+  input.value = "";
+  input.disabled = true;
+  gameFinished = true;
+}
+
+
+// Load openings with error handling
+try {
+  const res = await fetch(`${import.meta.env.BASE_URL}openings.json`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} for ${res.url}`);
+  }
+  currentNode = (await res.json()) as OpeningTree;
+} catch (error) {
+  console.error(error);
+  finishGame("Failed to load openings.");
+}
+
+
+// @ts-expect-error kept for reference
+function _display_moves(moves: string[]):string {
+  let result: string[] = [];
+  for (let i = 0; i < moves.length; i++) {
+    if (i % 2 === 0) {
+      let num = (i / 2) + 1;
+      result.push(num + ". " + moves[i])
+    } else {
+      result.push(" " + moves[i])
+    }
+  }
+  return result.join(" ");
+}
+
 
 form.addEventListener("submit", (event) => {
-	// Doesn't reload the page on form submit
-	event.preventDefault();
+  event.preventDefault();
+  if (gameFinished) return;
 
-	const move = input.value.trim();
-	let nextNode = progress(currentNode, move);
+  const move = input.value.trim();
+  if (!move) return;
 
-	if (!nextNode) {
-		gameState.textContent = "Wrong, try again.";
-		return;
-	}
-	currentNode = nextNode;
+  const afterPlayer = progress(currentNode, move);
+  if (!afterPlayer) {
+    gameState.textContent = "Wrong, try again.";
+    input.select();
+    return;
+  }
 
-	const move_ai = get_random_move(currentNode);
-	if (!move_ai) {
-		gameState.textContent = "U won gj";
-		infoP.textContent += move;
-		return;
-	}
-	nextNode = progress(currentNode, move_ai);
+  gameState.textContent = "";
+  currentNode = afterPlayer;
 
-	if (!nextNode) {
-		gameState.textContent = "U won gj";
-		infoP.textContent += `${move} ${move_ai}`;
-		return;
-	}
-	currentNode = nextNode;
+  const aiMove = getRandomMove(currentNode);
+  if (!aiMove) {
+    appendMove(move);
+    finishGame("U won gj");
+    return;
+  }
 
-	infoP.textContent += `${move} ${move_ai} | `;
+  const afterAi = progress(currentNode, aiMove);
+  appendMove(move, aiMove);
+  input.value = "";
 
-	input.value = "";
-	input.focus();
+  if (!afterAi || Object.keys(afterAi).length === 0) {
+    finishGame("U won gj");
+    return;
+  }
+
+  currentNode = afterAi;
+  input.focus();
 });
