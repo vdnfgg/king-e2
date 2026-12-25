@@ -1,3 +1,9 @@
+import { Chess } from "chess.js";
+
+// @ts-expect-error kept for reference
+import { Chessboard, COLOR, FEN, INPUT_EVENT_TYPE } from "cm-chessboard";
+// ??????????????????????????
+
 import "./style.css";
 import "@fontsource/jetbrains-mono/400.css";
 import type { OpeningTree } from "./types";
@@ -6,6 +12,15 @@ const form = document.querySelector<HTMLFormElement>("#move-form")!;
 const input = document.querySelector<HTMLInputElement>("#move-input")!;
 const gameState = document.querySelector<HTMLParagraphElement>("#game-state")!;
 const moveDisplay = document.querySelector<HTMLOListElement>("#move-display")!;
+
+// Chess board setup
+const boardEl = document.querySelector<HTMLDivElement>("#board")!;
+const chess = new Chess();
+
+const board = new Chessboard(boardEl, {
+  position: FEN.start,
+  assetsUrl: `${import.meta.env.BASE_URL}assets/`,
+});
 
 
 // @ts-expect-error kept for reference
@@ -50,12 +65,18 @@ function progress(node: OpeningTree, move: string): OpeningTree | undefined {
 let currentNode: OpeningTree = {};
 let gameFinished = false;
 
+// @ts-expect-error kept for reference
+let aiBusy = false;
+// @ts-expect-error kept for reference
+let pendingBoardMove: string | null = null;
+
 
 function finishGame(message: string): void {
   gameState.textContent = message;
   input.value = "";
   input.disabled = true;
   gameFinished = true;
+  board.disableMoveInput();
 }
 
 
@@ -94,6 +115,9 @@ form.addEventListener("submit", (event) => {
   const move = input.value.trim();
   if (!move) return;
 
+  chess.move(move);
+  board.setPosition(chess.fen(), true); // true for animations
+
   const afterPlayer = progress(currentNode, move);
   if (!afterPlayer) {
     gameState.textContent = "Wrong, try again.";
@@ -110,6 +134,9 @@ form.addEventListener("submit", (event) => {
     finishGame("U won gj");
     return;
   }
+
+  chess.move(aiMove);
+  board.setPosition(chess.fen(), true);
 
   const afterAi = progress(currentNode, aiMove);
   appendMove(move, aiMove);

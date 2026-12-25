@@ -119,3 +119,8 @@ body {
 .form__field:focus ~ .form__btn:not(:hover):not(:focus-visible) {
 	color: #fff;
 }
+
+#board {
+    width: 50%;
+    height: 50%;
+}
