@@ -1,0 +1,19 @@
+[project]
+name = "king-e2"
+version = "0.1.0"
+description = "yah"
+readme = "README.md"
+authors = [
+    { name = "vdnfgg", email = "gladius2905@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "chess>=2.0.0",
+]
+
+[project.scripts]
+king-e2 = "king_e2:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
