@@ -10,25 +10,27 @@
     <div id="app">
         <div id="board"></div>
 
-        <form id="move-form">
-            <div class="form__group field">
-                <input
-                    id="move-input"
-                    class="form__field"
-                    type="text"
-                    placeholder="Enter your move"
-                    autocomplete="off"
-                    autocapitalize="off"
-                    spellcheck="false"
-                    autocorrect="off"
-                />
-                <label for="name" class="form__label">Your move</label>
-                <button type="submit" class="form__btn">Play</button>
-            </div>
-        </form>
+        <div class="some-field-on-the-right">
+            <form id="move-form">
+                <div class="form__group field">
+                    <input
+                        id="move-input"
+                        class="form__field"
+                        type="text"
+                        placeholder="Enter your move"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        autocorrect="off"
+                    />
+                    <label for="move-label" class="form__label">Your move</label>
+                    <button type="submit" class="form__btn">Play</button>
+                </div>
+            </form>
 
-        <p id="game-state"></p>
-        <ol id="move-display"></ol>
+            <p id="game-state"></p>
+            <ol id="move-display"></ol>
+        </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
