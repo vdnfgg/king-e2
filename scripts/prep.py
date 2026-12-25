@@ -3,8 +3,6 @@ import re
 from io import TextIOWrapper
 from pathlib import Path
 
-import chess
-
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -25,16 +23,6 @@ def first_conv(file: TextIOWrapper) -> dict[str, str]:
 
         # Deletes stuff like '1.', '2.' from the file and splits it
         moves: list[str] = re.sub(r"\d+\.(?:\.\.)?", " ", full_line).split()
-
-        # Validate moves
-        board = chess.Board()
-        try:
-            for move in moves:
-                board.push_san(move)
-        except ValueError as e:
-            print(f"Invalid notation: {e}")
-            print(f"Wrong line: {full_line}")
-            continue
 
         current = output_json
         for move in moves:
