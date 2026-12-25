@@ -8,21 +8,25 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def first_conv(file: TextIOWrapper) -> dict[str, str]:
     main_line, output_json = "", {}
-    for line in file:
-        if line[0] == "1":
-            main_line = line.strip()
+    for raw_line in file:
+        line = raw_line.strip()
 
-        # !!! FIX FIX FIX FXIF XFI XFIX FFXFXI FIX !!!
-        elif line[0] == "5":
-            # Full opening (notation from the source file)
-            full_line = main_line + " " + line.strip()
+        if line.startswith("1."):
+            main_line = line
+            full_line = main_line
 
-            # Deletes stuff like '1.', '2.' from the file and splits it
-            moves: list[str] = re.sub(r"\d+\.(?:\.\.)?", " ", full_line).split()
+        elif re.match(r"\d+\.", line):
+            full_line = f"{main_line} {line}"
 
-            current = output_json
-            for move in moves:
-                current = current.setdefault(move, {})
+        else:
+            continue
+
+        # Deletes stuff like '1.', '2.' from the file and splits it
+        moves: list[str] = re.sub(r"\d+\.(?:\.\.)?", " ", full_line).split()
+
+        current = output_json
+        for move in moves:
+            current = current.setdefault(move, {})
 
     return output_json
 
