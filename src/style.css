@@ -6,17 +6,31 @@ body {
 
 #app {
 	display: flex;
+    gap: 1rem 5rem;
 	justify-content: center;
 	align-items: center;
 	min-height: 100vh;
+	flex-wrap: wrap;
+}
 
-	flex-direction: column;
-	gap: 16px;
+.some-field-on-the-right {
+    display: flex;
+    text-align: center;
+    gap: 1rem;
+    align-items: flex-start;
+   	flex-direction: column;
+    width: 15rem;
 }
 
 #live-info,
 #game-state {
 	text-align: center;
+	align-self: center;
+}
+
+#board {
+    width: min(45rem, 90vmin);
+    height: min(45rem, 90vmin);
 }
 
 /* From Uiverse.io by mrhyddenn */
@@ -118,9 +132,4 @@ body {
 
 .form__field:focus ~ .form__btn:not(:hover):not(:focus-visible) {
 	color: #fff;
-}
-
-#board {
-    width: 50%;
-    height: 50%;
 }

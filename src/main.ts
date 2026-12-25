@@ -115,15 +115,15 @@ form.addEventListener("submit", (event) => {
   const move = input.value.trim();
   if (!move) return;
 
-  chess.move(move);
-  board.setPosition(chess.fen(), true); // true for animations
-
   const afterPlayer = progress(currentNode, move);
   if (!afterPlayer) {
     gameState.textContent = "Wrong, try again.";
     input.select();
     return;
   }
+
+  chess.move(move);
+  board.setPosition(chess.fen(), true); // true for animations
 
   gameState.textContent = "";
   currentNode = afterPlayer;
